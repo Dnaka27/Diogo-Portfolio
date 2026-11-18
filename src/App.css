@@ -887,6 +887,11 @@
     grid-column: 1 / -1;
     grid-row: auto;
   }
+
+  /* An odd cell out would leave an empty slot beside it. */
+  .tb-cell:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 680px) {
@@ -932,6 +937,8 @@
   }
 
   .hero-actions .btn {
-    flex: 1;
+    flex: 1 1 auto;
+    padding-inline: 1rem;
+    white-space: nowrap;
   }
 }
