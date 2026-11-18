@@ -941,4 +941,22 @@
     padding-inline: 1rem;
     white-space: nowrap;
   }
+
+  /* Fig. 1 grows to the full width; the aspect-ratio crops the empty
+     bands of the viewBox (see preserveAspectRatio in PipelineDiagram). */
+  .figure {
+    margin: 0;
+  }
+
+  .figure svg {
+    aspect-ratio: 440 / 214;
+  }
+
+  .dag-label {
+    font-size: 11px;
+  }
+
+  .dag-label-soft {
+    font-size: 10px;
+  }
 }

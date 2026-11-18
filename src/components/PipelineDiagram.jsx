@@ -39,7 +39,9 @@ const PipelineDiagram = ({ stages = [] }) => {
 
   return (
     <figure ref={scope} className='figure' aria-hidden='true'>
-      <svg viewBox='0 0 440 300' role='presentation'>
+      {/* slice: on mobile the CSS aspect-ratio crops the empty bands above
+          and below the drawing, so it fills the width. */}
+      <svg viewBox='0 0 440 300' preserveAspectRatio='xMidYMid slice' role='presentation'>
         {/* sources → collect */}
         <path className='dag-edge' d='M40 60 C 92 60, 96 140, 130 140' />
         <path className='dag-edge' d='M40 140 L 130 140' />
