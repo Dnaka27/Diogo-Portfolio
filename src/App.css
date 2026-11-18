@@ -932,8 +932,26 @@
     grid-template-columns: 1fr;
   }
 
-  .titleblock {
-    grid-template-columns: 1fr;
+  /* Keeps the 2-column grid from 980px; cells shrink to fit a phone. */
+  .tb-cell {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .tb-main {
+    padding: 1.2rem 1rem;
+  }
+
+  .tb-label {
+    margin-bottom: 0.25rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* Block, so the tighter line-height applies to the line box. */
+  .tb-value {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.35;
   }
 
   .hero-actions .btn {
