@@ -129,8 +129,7 @@
   transition: color 160ms ease;
 }
 
-.strip-links a::after,
-.detail-links a::after {
+.strip-links a::after {
   content: '';
   position: absolute;
   left: 0;
@@ -149,9 +148,7 @@
 }
 
 .strip-links a:hover::after,
-.strip-links a:focus-visible::after,
-.detail-links a:hover::after,
-.detail-links a:focus-visible::after {
+.strip-links a:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -414,71 +411,238 @@
   font-weight: 500;
 }
 
-/* ── Projects: detail views ── */
+/* ── Projects: shared parts ── */
 
-.details-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
-  margin-top: 2.5rem;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.detail-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.4rem 1.4rem 1.5rem;
-  background: var(--card);
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
-  box-shadow: 6px 6px 0 var(--draft-soft);
-  transition:
-    border-color 160ms ease,
-    transform 350ms var(--ease-out);
+.project-figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.detail-card-clickable {
-  cursor: pointer;
-}
-
-.detail-card-clickable:hover {
-  border-color: var(--redline);
-}
-
-.detail-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
+.project-ref {
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-.detail-ref {
   color: var(--redline);
 }
 
-.detail-year {
-  color: var(--graphite);
-}
-
-.detail-card h3 {
+#projects h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
 }
 
-.detail-card > p {
-  margin: 0;
-  color: var(--graphite);
-  flex: 1;
+#projects h3 button {
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  letter-spacing: inherit;
 }
+
+.project-body {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.project-tagline {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1.06rem;
+  color: var(--graphite);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.4rem;
+}
+
+.project-repo {
+  padding-block: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration-color: var(--redline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.project-repo:hover {
+  color: var(--redline);
+}
+
+.project-specs {
+  width: 100%;
+  border-top: 1px solid var(--grid-major);
+}
+
+.project-specs summary {
+  padding-top: 0.85rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.project-specs summary:hover {
+  color: var(--redline);
+}
+
+.project-specs summary span {
+  margin-left: 0.5rem;
+  color: var(--graphite);
+}
+
+.project-specs-body {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 0.85rem;
+}
+
+.project-specs-body p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--graphite);
+}
+
+.plate,
+.panel {
+  cursor: pointer;
+}
+
+/* Large screens: folded panels. */
+
+.panels {
+  display: flex;
+  min-height: 43rem;
+  margin-top: 2.5rem;
+  border: 1.5px solid var(--ink);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--paper);
+  transition: flex-grow 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel + .panel {
+  border-left: 1.5px solid var(--ink);
+}
+
+.panel-open {
+  flex-grow: 4;
+}
+
+/* Fixed width, centered: the panel reveals the drawing instead of resizing it. */
+.panel-figure {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 44rem;
+  height: 23rem;
+  transform: translateX(-50%);
+}
+
+.panel-text {
+  flex: 1;
+  margin-top: 23rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1.4rem;
+  border-top: 1.5px solid var(--ink);
+  background: var(--card);
+  overflow: hidden;
+}
+
+#projects .panel:not(.panel-open) h3 {
+  font-size: 1.35rem;
+}
+
+.panel-body {
+  width: min(34rem, 54vw);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease;
+}
+
+.panel-open .panel-body {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 350ms ease 200ms;
+}
+
+/* Small screens: stacked plates (see ProjectsSection for the breakpoint). */
+
+.plates {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.plate {
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  box-shadow: 8px 8px 0 var(--draft-soft);
+}
+
+.plate-figure {
+  position: relative;
+  height: 20rem;
+  overflow: hidden;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.plate-text {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.plate-letter {
+  position: absolute;
+  z-index: -1;
+  top: -0.12em;
+  right: 0.06em;
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--draft-soft);
+  pointer-events: none;
+}
+
+/* ── Stack chips ── */
 
 .chip-row {
   display: flex;
@@ -500,39 +664,6 @@
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-}
-
-.detail-links {
-  display: flex;
-  gap: 1.4rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--grid-major);
-}
-
-.detail-links a {
-  position: relative;
-  text-decoration: none;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-  transition: color 160ms ease;
-}
-
-.detail-links a::after {
-  bottom: -3px;
-}
-
-.detail-links a:hover,
-.detail-links a:focus-visible {
-  color: var(--redline);
-}
-
-.featured-flag {
-  color: var(--card);
-  background: var(--redline);
-  padding: 0.2rem 0.5rem;
 }
 
 /* ── Background: academic and professional paths as parallel routes ── */
@@ -824,10 +955,6 @@
   .btn:hover {
     transform: translateY(-3px);
   }
-
-  .detail-card:hover {
-    transform: translate(-3px, -3px);
-  }
 }
 
 /* ── Motion safety ── */
@@ -956,10 +1083,6 @@
     padding-block: 0.6rem;
     font-size: 0.64rem;
     letter-spacing: 0.14em;
-  }
-
-  .details-grid {
-    grid-template-columns: 1fr;
   }
 
   /* Keeps the 2-column grid from 980px; cells shrink to fit a phone. */
