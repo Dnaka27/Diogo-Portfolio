@@ -2,7 +2,7 @@ import './App.css'
 import { background, portfolioProjects, profile, socialLinks } from './data/portfolioData'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
-import ProjectsGrid from './components/ProjectsGrid'
+import ProjectsSection from './components/ProjectsSection'
 import BackgroundSection from './components/BackgroundSection'
 import ContactSection from './components/ContactSection'
 
@@ -12,7 +12,7 @@ const App = () => {
       <Navbar profile={profile} />
       <main>
         <HeroSection profile={profile} />
-        <ProjectsGrid projects={portfolioProjects} />
+        <ProjectsSection projects={portfolioProjects} />
         <BackgroundSection paths={background} />
         <ContactSection profile={profile} socialLinks={socialLinks} />
       </main>

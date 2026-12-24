@@ -15,6 +15,8 @@ export const profile = {
 export const portfolioProjects = [
   {
     id: 'cyber-attacks',
+    figure: 'globe',
+    tagline: 'What cyber attacks cost companies, mapped across the world.',
     title: 'Cyber Attacks Dashboard',
     summary:
       'An interactive dashboard analyzing the financial and market impact of cyber attacks from a Kaggle dataset, with a 3D globe, animated charts and client-side filtering by country, sector and attack vector.',
@@ -23,10 +25,11 @@ export const portfolioProjects = [
     stack: ['React', 'Vite', 'D3.js'],
     demoUrl: 'https://cyber-attacks-dashboard.vercel.app',
     repoUrl: 'https://github.com/Dnaka27/cyber-attacks-dashboard',
-    featured: true,
   },
   {
     id: 'rag-gemini',
+    figure: 'cloud',
+    tagline: 'Ask a document a question and see where the answer came from.',
     title: 'RAG Gemini',
     summary:
       'A retrieval-augmented generation app that answers questions about uploaded documents and shows the retrieved passages in a 3D embedding cloud.',
@@ -35,10 +38,11 @@ export const portfolioProjects = [
     stack: ['Python', 'Django', 'Google Gemini', 'Embeddings'],
     demoUrl: 'https://rag-gemini-embedding.vercel.app',
     repoUrl: 'https://github.com/Dnaka27/RAG-Gemini-embedding',
-    featured: true,
   },
   {
     id: 'cv-hand-controller',
+    figure: 'hand',
+    tagline: 'Your hand or face becomes the mouse, straight from the webcam.',
     title: 'CV Hand Controller',
     summary:
       'A virtual mouse driven by face or hand tracking through the webcam, with a desktop version and a demo that runs entirely in the browser.',
@@ -47,19 +51,6 @@ export const portfolioProjects = [
     stack: ['Python', 'MediaPipe', 'PyAutoGUI', 'TypeScript'],
     demoUrl: 'https://hand-control-mu.vercel.app',
     repoUrl: 'https://github.com/Dnaka27/Computer_vision-Hand_control',
-    featured: false,
-  },
-  {
-    id: 'repo-explainer',
-    title: 'Repo Explainer',
-    summary:
-      'A tool that analyzes a public GitHub repository and uses Google Gemini to generate a flowchart, an architecture diagram and a summary of how the codebase works.',
-    category: 'AI Tooling',
-    year: '2026',
-    stack: ['Python', 'FastAPI', 'React', 'Google Gemini'],
-    demoUrl: 'https://repo-explainer-weld.vercel.app',
-    repoUrl: 'https://github.com/Dnaka27/repo-explainer',
-    featured: true,
   },
 ]
 
