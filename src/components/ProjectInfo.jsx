@@ -18,17 +18,15 @@ export const ProjectBody = ({ project }) => (
         Repository<span className='sr-only'> of {project.title}</span>
       </a>
     </div>
-    <details className='project-specs'>
-      <summary>
+    <div className='project-specs'>
+      <p className='project-specs-label'>
         Specs{' '}
         <span>
           {project.stack.length} technologies · {project.year}
         </span>
-      </summary>
-      <div className='project-specs-body'>
-        <p>{project.summary}</p>
-        <StackChips items={project.stack} label={`${project.title} technology stack`} />
-      </div>
-    </details>
+      </p>
+      <p className='project-summary'>{project.summary}</p>
+      <StackChips items={project.stack} label={`${project.title} technology stack`} />
+    </div>
   </div>
 )
